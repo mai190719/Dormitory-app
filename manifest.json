@@ -1,0 +1,8 @@
+{
+  "name": "หอพักสองพี่น้อง",
+  "short_name": "หอพักสองพี่น้อง",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2563eb"
+}
