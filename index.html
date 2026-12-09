@@ -5050,3 +5050,388 @@
   </script>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Dormitory App v7 - ระบบจัดการหอพัก</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Prompt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    * {
+      font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #E5E7EB;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Mobile App Container */
+    .app-shell {
+      max-width: 430px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background-color: #FFFFFF;
+      position: relative;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D1D5DB;
+      border-radius: 9999px;
+    }
+
+    /* Animations */
+    @keyframes slideUp {
+      from {
+        transform: translateY(100%);
+        opacity: 0.6;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .animate-slide-up {
+      animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .animate-fade-in {
+      animation: fadeIn 0.16s ease-out forwards;
+    }
+
+    /* Custom Toggle Switch */
+    .toggle-checkbox:checked {
+      right: 0;
+      border-color: #FF8800;
+    }
+    .toggle-checkbox:checked + .toggle-label {
+      background-color: #FF8800;
+    }
+  </style>
+</head>
+<body>
+
+<div id="app" class="app-shell">
+  <!-- ==================== VIEW 1: หน้าหลักเลือกหอพัก (HOME) ==================== -->
+  <div id="view-home" class="hidden flex-1 flex flex-col bg-[#F8F9FA]">
+    <header class="bg-white px-4 pt-4 pb-3 flex items-center justify-between border-b border-gray-100 sticky top-0 z-20">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-full bg-orange-500 text-white flex items-center justify-center font-semibold text-sm shadow-sm">
+          ส
+        </div>
+        <div>
+          <p class="text-[11px] text-gray-400 leading-tight">ยินดีต้อนรับ</p>
+          <h1 class="text-base font-bold text-gray-800 leading-tight">สมนต์ ชิดญาติ</h1>
+        </div>
+      </div>
+      <button onclick="showToast('ไม่มีการแจ้งเตือนใหม่')" class="w-9 h-9 rounded-full hover:bg-gray-100 flex items-center justify-center text-gray-700 relative">
+        <i data-lucide="bell" class="w-5 h-5"></i>
+        <span class="w-2 h-2 rounded-full bg-orange-500 absolute top-2 right-2"></span>
+      </button>
+    </header>
+
+    <main class="p-4 flex-1">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-base font-bold text-gray-800">หอพักของฉัน (1)</h2>
+        <span class="text-xs text-orange-500 font-medium">เวอร์ชัน v7</span>
+      </div>
+
+      <!-- Dormitory Card -->
+      <div onclick="navigateTo('dashboard')" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 active:scale-[0.99] transition cursor-pointer">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-full bg-[#FF8800] text-white flex items-center justify-center shrink-0 shadow-sm">
+            <i data-lucide="building-2" class="w-6 h-6"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2">
+              <h3 class="text-base font-bold text-gray-900 truncate">หอพักสองพี่น้อง</h3>
+              <span class="px-2 py-0.5 text-[10px] font-semibold bg-orange-50 text-orange-600 rounded-full">Business</span>
+            </div>
+            <p class="text-xs text-gray-500 mt-0.5 truncate">96/2 หมู่ 8 ต.นิคมสร้างตนเอง อ.เมือง จ.ลพบุรี</p>
+          </div>
+          <i data-lucide="chevron-right" class="w-5 h-5 text-gray-400"></i>
+        </div>
+        <div class="mt-3 pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
+          <span>แพ็กเกจคงเหลือ 15 วัน</span>
+          <span class="text-[#FF8800] font-medium">เข้าจัดการหอพัก →</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== VIEW 2: หน้าเมนูหลักหอพัก (DASHBOARD) ==================== -->
+  <div id="view-dashboard" class="flex-1 flex flex-col bg-white">
+    <!-- Top App Bar -->
+    <header class="bg-white px-4 pt-3.5 pb-2.5 flex items-center justify-between sticky top-0 z-20">
+      <button onclick="navigateTo('home')" class="w-9 h-9 -ml-2 rounded-full hover:bg-gray-100 flex items-center justify-center text-gray-800">
+        <i data-lucide="chevron-left" class="w-6 h-6"></i>
+      </button>
+      <h1 class="text-[17px] font-bold text-gray-900">สวัสดี สมนต์</h1>
+      <div class="flex items-center gap-1 -mr-1">
+        <button onclick="showToast('การแจ้งเตือน: ระบบพร้อมใช้งาน')" class="w-9 h-9 rounded-full hover:bg-gray-100 flex items-center justify-center text-gray-800">
+          <i data-lucide="bell" class="w-5 h-5 fill-gray-800"></i>
+        </button>
+        <button onclick="toggleHeaderMoreMenu('dashboard-more-menu', event)" class="w-9 h-9 rounded-full hover:bg-gray-100 flex items-center justify-center text-gray-800">
+          <i data-lucide="more-vertical" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Top-right Dropdown for Dashboard -->
+    <div id="dashboard-more-menu" class="hidden absolute right-3 top-14 w-56 bg-[#333333] text-white rounded-xl shadow-xl z-50 overflow-hidden animate-fade-in">
+      <div class="px-4 py-2.5 text-xs text-gray-300 border-b border-gray-600/80">
+        หอพักสองพี่น้อง
+      </div>
+      <button onclick="closeAllMenus(); navigateTo('home')" class="w-full px-4 py-3 text-left text-sm flex items-center gap-3 hover:bg-white/10 transition">
+        <i data-lucide="home" class="w-4 h-4 text-gray-200"></i>
+        <span>กลับไปหน้าหลัก</span>
+      </button>
+    </div>
+
+    <!-- Content -->
+    <main class="px-4 pb-8 flex-1 overflow-y-auto">
+      <!-- Dormitory Info Card -->
+      <div class="bg-white rounded-2xl p-4 shadow-[0_2px_12px_rgba(0,0,0,0.06)] border border-gray-100 mt-1">
+        <div class="flex items-center gap-3.5 mb-3.5">
+          <div class="w-12 h-12 rounded-full bg-[#FF8800] text-white flex items-center justify-center shrink-0">
+            <i data-lucide="building-2" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <p class="text-xs text-gray-500">หอพักของฉัน</p>
+            <h2 class="text-[17px] font-bold text-gray-900 leading-snug">หอพักสองพี่น้อง</h2>
+          </div>
+        </div>
+        <button onclick="showToast('แพ็กเกจ Business คงเหลือ 15 วัน')" class="w-full py-2.5 px-4 bg-[#FF8800] hover:bg-[#F07D00] active:scale-[0.99] text-white font-semibold text-sm rounded-xl transition shadow-sm">
+          ต่ออายุแพ็กเกจ / ชำระค่าบริการ
+        </button>
+      </div>
+
+      <!-- Menu Section -->
+      <div class="mt-5">
+        <h3 class="text-base font-bold text-gray-900 mb-3">เมนู</h3>
+        
+        <div class="grid grid-cols-4 gap-2.5">
+          <!-- Row 1 -->
+          <button onclick="openPlaceholderMenu('ผังห้อง')" class="bg-[#F5F6F8] hover:bg-gray-200/70 active:scale-95 transition rounded-xl py-3.5 px-1 flex flex-col items-center justify-center gap-2">
+            <i data-lucide="door-open" class="w-6 h-6 text-[#2563EB]"></i>
+            <span class="text-[11px] font-medium text-gray-700 text-center leading-tight">ผังห้อง</span>
+          </button>
+
+          <button onclick="openPlaceholderMenu('จดมิเตอร์')" class="bg-[#F5F6F8] hover:bg-gray-200/70 active:scale-95 transition rounded-xl py-3.5 px-1 flex flex-col items-center justify-center gap-2">
+            <i data-lucide="gauge" class="w-6 h-6 text-[#2563EB]"></i>
+            <span class="text-[11px] font-medium text-gray-700 text-center leading-tight">จดมิเตอร์</span>
+          </button>
+
+          <button onclick="openPlaceholderMenu('บิลค่าเช่า')" class="bg-[#F5F6F8] hover:bg-gray-200/70 active:scale-95 transition rounded-xl py-3.5 px-1 flex flex-col items-center justify-center gap-2">
+            <i data-lucide="receipt" class="w-6 h-6 text-[#2563EB]"></i>
+            <span class="text-[11px] font-medium text-gray-700 text-center leading-tight">บิลค่าเช่า</span>
+          </button>
+
+          <button onclick="openPlaceholderMenu('จ่ายบิล')" class="bg-[#F5F6F8] hover:bg-gray-200/70 active:scale-95 transition rounded-xl py-3.5 px-1 flex flex-col items-center justify-center gap-2">
+            <i data-lucide="banknote" class="w-6 h-6 text-[#2563EB]"></i>
+            <span class="text-[11px] font-medium text-gray-700 text-center leading-tight">จ่ายบิล</span>
+          </button>
+
+          <!-- Row 2 -->
+          <button onclick="openPlaceholderMenu('ปฏิทิน')" class="bg-[#F5F6F8] hover:bg-gray-200/70 active:scale-95 transition rounded-xl py-3.5 px-1 flex flex-col items-center justify-center gap-2">
+            <i data-lucide="calendar-days" class="w-6 h-6 text-[#2563EB]"></i>
+            <span class="text-[11px] font-medium text-gray-700 text-center leading-tight">ปฏิทิน</span>
+          </button>
+
+          <button onclick="openPlaceholderMenu('พัสดุ')" class="bg-[#F5F6F8] hover:bg-gray-200/70 active:scale-95 transition rounded-xl py-3.5 px-1 flex flex-col items-center justify-center gap-2">
+            <i data-lucide="package" class="w-6 h-6 text-[#2563EB]"></i>
+            <span class="text-[11px] font-medium text-gray-700 text-center leading-tight">พัสดุ</span>
+          </button>
+
+          <button onclick="openPlaceholderMenu('แจ้งข่าวสาร')" class="bg-[#F5F6F8] hover:bg-gray-200/70 active:scale-95 transition rounded-xl py-3.5 px-1 flex flex-col items-center justify-center gap-2">
+            <i data-lucide="newspaper" class="w-6 h-6 text-[#2563EB]"></i>
+            <span class="text-[11px] font-medium text-gray-700 text-center leading-tight">แจ้งข่าวสาร</span>
+          </button>
+
+          <button onclick="openPlaceholderMenu('การแจ้ง')" class="bg-[#F5F6F8] hover:bg-gray-200/70 active:scale-95 transition rounded-xl py-3.5 px-1 flex flex-col items-center justify-center gap-2">
+            <i data-lucide="clipboard-list" class="w-6 h-6 text-[#2563EB]"></i>
+            <span class="text-[11px] font-medium text-gray-700 text-center leading-tight">การแจ้ง</span>
+          </button>
+
+          <!-- Row 3 -->
+          <button onclick="openPlaceholderMenu('อุปกรณ์')" class="bg-[#F5F6F8] hover:bg-gray-200/70 active:scale-95 transition rounded-xl py-3.5 px-1 flex flex-col items-center justify-center gap-2">
+            <i data-lucide="briefcase" class="w-6 h-6 text-[#2563EB]"></i>
+            <span class="text-[11px] font-medium text-gray-700 text-center leading-tight">อุปกรณ์</span>
+          </button>
+
+          <button onclick="openPlaceholderMenu('รายรับ-รายจ่าย')" class="bg-[#F5F6F8] hover:bg-gray-200/70 active:scale-95 transition rounded-xl py-3.5 px-1 flex flex-col items-center justify-center gap-2">
+            <i data-lucide="wallet" class="w-6 h-6 text-[#2563EB]"></i>
+            <span class="text-[11px] font-medium text-gray-700 text-center leading-tight">รายรับ-รายจ่าย</span>
+          </button>
+
+          <button onclick="openPlaceholderMenu('วิเคราะห์')" class="bg-[#F5F6F8] hover:bg-gray-200/70 active:scale-95 transition rounded-xl py-3.5 px-1 flex flex-col items-center justify-center gap-2">
+            <i data-lucide="line-chart" class="w-6 h-6 text-[#2563EB]"></i>
+            <span class="text-[11px] font-medium text-gray-700 text-center leading-tight">วิเคราะห์</span>
+          </button>
+
+          <button onclick="openPlaceholderMenu('รายงานสรุป')" class="bg-[#F5F6F8] hover:bg-gray-200/70 active:scale-95 transition rounded-xl py-3.5 px-1 flex flex-col items-center justify-center gap-2">
+            <i data-lucide="file-bar-chart" class="w-6 h-6 text-[#2563EB]"></i>
+            <span class="text-[11px] font-medium text-gray-700 text-center leading-tight">รายงานสรุป</span>
+          </button>
+
+          <!-- Row 4 -->
+          <button onclick="openPlaceholderMenu('บัญชี')" class="bg-[#F5F6F8] hover:bg-gray-200/70 active:scale-95 transition rounded-xl py-3.5 px-1 flex flex-col items-center justify-center gap-2">
+            <i data-lucide="landmark" class="w-6 h-6 text-[#2563EB]"></i>
+            <span class="text-[11px] font-medium text-gray-700 text-center leading-tight">บัญชี</span>
+          </button>
+
+          <button onclick="openPlaceholderMenu('ผู้เช่า')" class="bg-[#F5F6F8] hover:bg-gray-200/70 active:scale-95 transition rounded-xl py-3.5 px-1 flex flex-col items-center justify-center gap-2">
+            <i data-lucide="users" class="w-6 h-6 text-[#2563EB]"></i>
+            <span class="text-[11px] font-medium text-gray-700 text-center leading-tight">ผู้เช่า</span>
+          </button>
+
+          <button onclick="openPlaceholderMenu('ยานพาหนะ')" class="bg-[#F5F6F8] hover:bg-gray-200/70 active:scale-95 transition rounded-xl py-3.5 px-1 flex flex-col items-center justify-center gap-2">
+            <i data-lucide="car" class="w-6 h-6 text-[#2563EB]"></i>
+            <span class="text-[11px] font-medium text-gray-700 text-center leading-tight">ยานพาหนะ</span>
+          </button>
+
+          <!-- เมนู บุคลากร (Active Feature in v7) -->
+          <button onclick="navigateTo('personnel')" class="bg-[#F5F6F8] hover:bg-orange-50 ring-1 ring-orange-200/80 active:scale-95 transition rounded-xl py-3.5 px-1 flex flex-col items-center justify-center gap-2 relative">
+            <span class="w-2 h-2 rounded-full bg-[#FF8800] absolute top-2 right-2"></span>
+            <i data-lucide="id-card" class="w-6 h-6 text-[#2563EB]"></i>
+            <span class="text-[11px] font-semibold text-gray-800 text-center leading-tight">บุคลากร</span>
+          </button>
+
+          <!-- Row 5 -->
+          <button onclick="showToast('ส่วนตั้งค่าหอพักจะเพิ่มในเวอร์ชันถัดไป')" class="bg-[#F5F6F8] hover:bg-gray-200/70 active:scale-95 transition rounded-xl py-3.5 px-1 flex flex-col items-center justify-center gap-2">
+            <i data-lucide="settings" class="w-6 h-6 text-[#2563EB]"></i>
+            <span class="text-[11px] font-medium text-gray-700 text-center leading-tight">ตั้งค่าหอพัก</span>
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== VIEW 3: หน้าระบุ บุคลากร (PERSONNEL) ==================== -->
+  <div id="view-personnel" class="hidden flex-1 flex flex-col bg-white relative">
+    <!-- Top App Bar -->
+    <header class="bg-white px-4 pt-3.5 pb-2.5 flex items-center justify-between sticky top-0 z-20">
+      <button onclick="navigateTo('dashboard')" class="w-9 h-9 -ml-2 rounded-full hover:bg-gray-100 flex items-center justify-center text-gray-900">
+        <i data-lucide="chevron-left" class="w-6 h-6"></i>
+      </button>
+      <h1 class="text-[17px] font-bold text-gray-900">บุคลากร</h1>
+      <button onclick="toggleHeaderMoreMenu('personnel-more-menu', event)" class="w-9 h-9 -mr-2 rounded-full hover:bg-gray-100 flex items-center justify-center text-gray-900">
+        <i data-lucide="more-vertical" class="w-5 h-5"></i>
+      </button>
+    </header>
+
+    <!-- Top-right Dropdown Menu (⋮) -->
+    <div id="personnel-more-menu" class="hidden absolute right-3 top-14 w-56 bg-[#333333] text-white rounded-xl shadow-2xl z-50 overflow-hidden animate-fade-in">
+      <div class="px-4 py-2.5 text-xs text-gray-300 border-b border-gray-600/80">
+        หอพักสองพี่น้อง
+      </div>
+      <button onclick="closeAllMenus(); navigateTo('dashboard')" class="w-full px-4 py-3 text-left text-sm flex items-center gap-3 hover:bg-white/10 transition border-b border-gray-600/40">
+        <i data-lucide="building-2" class="w-4 h-4 text-gray-200"></i>
+        <span>กลับไปจัดการหอพัก</span>
+      </button>
+      <button onclick="closeAllMenus(); navigateTo('home')" class="w-full px-4 py-3 text-left text-sm flex items-center gap-3 hover:bg-white/10 transition">
+        <i data-lucide="home" class="w-4 h-4 text-gray-200"></i>
+        <span>กลับไปหน้าหลัก</span>
+      </button>
+    </div>
+
+    <!-- Segmented Tab Bar (เจ้าของหอพัก / พนักงาน) -->
+    <div class="px-4 pt-1 pb-3 bg-white">
+      <div class="bg-[#F3F4F6] p-1 rounded-xl grid grid-cols-2 gap-1 border border-gray-200/70">
+        <button id="tab-btn-owner" onclick="switchPersonnelTab('owner')" class="py-2 px-3 rounded-lg text-sm font-semibold flex items-center justify-center gap-2 transition-all bg-white text-gray-900 shadow-sm">
+          <i data-lucide="building-2" class="w-4 h-4"></i>
+          <span>เจ้าของหอพัก</span>
+        </button>
+        <button id="tab-btn-staff" onclick="switchPersonnelTab('staff')" class="py-2 px-3 rounded-lg text-sm font-medium flex items-center justify-center gap-2 transition-all text-gray-500 hover:text-gray-700">
+          <i data-lucide="id-card" class="w-4 h-4"></i>
+          <span>พนักงาน</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Tab Content Area -->
+    <main class="flex-1 overflow-y-auto px-4 pb-24">
+      
+      <!-- TAB 1: เจ้าของหอพัก -->
+      <section id="tab-content-owner">
+        <h2 class="text-[17px] font-bold text-gray-900 mt-1 mb-3">เจ้าของหอพัก</h2>
+        <div id="owner-list" class="divide-y divide-gray-100">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- TAB 2: พนักงาน -->
+      <section id="tab-content-staff" class="hidden">
+        <!-- Info Warning Banner -->
+        <div class="bg-[#FFFBEB] border border-[#FDE68A] rounded-xl p-3.5 flex items-start gap-3 mb-4">
+          <div class="w-5 h-5 rounded-full bg-[#F59E0B] text-white flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">
+            !
+          </div>
+          <p class="text-[13px] text-[#92400E] leading-relaxed">
+            พนักงานจำเป็นต้องสมัครสมาชิกก่อน ถึงจะเพิ่มเข้ามาในระบบได้ &gt;&gt; 
+            <button onclick="openAddStaffGuideModal()" class="text-[#D97706] font-semibold underline hover:text-[#B45309]">
+              ขั้นตอนการเพิ่มพนักงาน
+            </button>
+          </p>
+        </div>
+
+        <h2 class="text-[17px] font-bold text-gray-900 mb-3">พนักงาน</h2>
+        <div id="staff-list" class="divide-y divide-gray-100">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Sticky Bottom Action Button -->
+    <div class="bg-white border-t border-gray-100 px-4 py-3 sticky bottom-0 z-10">
+      <button id="btn-bottom-add-personnel" onclick="openAddPersonnelModal()" class="w-full py-3 px-4 bg-[#FF8800] hover:bg-[#F07D00] active:scale-[0.99] text-white font-semibold text-[15px] rounded-xl flex items-center justify-center gap-2 shadow-sm transition">
+        <span class="w-5 h-5 rounded-full bg-white text-[#FF8800] flex items-center justify-center">
+          <i data-lucide="plus" class="w-3.5 h-3.5 stroke-[3]"></i>
+        </span>
+        <span id="btn-bottom-add-label">เพิ่มเจ้าของหอพัก</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 1: เพิ่มเจ้าของหอพัก / เพิ่มพนักงาน ==================== -->
+  <div id="modal-add-personnel" class="hidden fixed inset-0 z-50 flex items-end justify-center bg-black/45">
+    <div class="w-full max-w-[430px] bg-white rounded-t-3xl p-5 pb-8 animate-slide-up shadow-2xl">
+      <!-- Modal Header -->
+      <div class="relative flex items-center justify-center pb-3">
+        <h3 id="modal-add-title" class
